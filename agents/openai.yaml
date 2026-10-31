@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI PRD 精简版生成"
+  short_description: "七节主干、3000–4000 字，对齐第三阶段审核口径的学员 AI PRD"
+  default_prompt: "使用 $ai-prd-lite，基于我的项目资料按七节精简模板生成 AI PRD。"
