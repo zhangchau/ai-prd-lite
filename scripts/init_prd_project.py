@@ -13,9 +13,9 @@ SKILL_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = SKILL_ROOT / "assets" / "prd-template.md"
 
 TYPE_LABELS = {
-    "real": "真实工作项目",
-    "course": "课程项目",
-    "simulation": "模拟项目",
+    "real": "内部提效工具 / 对外商用产品",
+    "course": "内部提效工具 / 对外商用产品",
+    "simulation": "内部提效工具 / 对外商用产品",
 }
 
 
@@ -29,15 +29,10 @@ def safe_name(value: str) -> str:
 
 def render(template: str, name: str, project_type: str, today: str) -> str:
     text = template
-    text = re.sub(r"^title:.*$", f"title: {name} AI产品PRD", text, count=1, flags=re.M)
-    text = re.sub(r"^type:.*$", "type: PRD", text, count=1, flags=re.M)
+    text = re.sub(r"^title:.*$", f'title: "{name} AI产品PRD"', text, count=1, flags=re.M)
     text = re.sub(r"^created:.*$", f"created: {today}", text, count=1, flags=re.M)
-    text = re.sub(r"^version:.*$", "version: V0.1.0", text, count=1, flags=re.M)
-    text = re.sub(r"^tags:.*$", "tags: [AI产品转行班, PRD]", text, count=1, flags=re.M)
+    text = re.sub(r"^version:.*$", "version: V1.0.0", text, count=1, flags=re.M)
     text = text.replace("{{项目名称}}", name, 1)
-    text = text.replace(
-        "{{真实工作项目 / 课程项目 / 模拟项目}}", TYPE_LABELS[project_type], 1
-    )
     return text
 
 
